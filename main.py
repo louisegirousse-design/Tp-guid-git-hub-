@@ -1,12 +1,13 @@
 import random
-
-nombre_secret = random.randint(1, 100)
-print("Bienvenue dans le jeu Devine le nombre !")
-proposition = 0
-while proposition != nombre_secret:
-    proposition = int(input("Devinez le nombre entre 1 et 100 : "))
-    if proposition < nombre_secret:
-        print("C'est plus grand !")
-    elif proposition > nombre_secret:
-        print("C'est plus petit !")
-print("Bravo, vous avez trouvé !")
+nombre = random.randint(1, 100)
+print("Devine le nombre entre 1 et 100")
+reponse = 0
+essais = 0
+while reponse != nombre:
+    reponse = int(input("Ton choix : "))
+    essais += 1
+    if reponse < nombre:
+        print("Plus grand")
+    elif reponse > nombre:
+        print("Plus petit")
+print("Bravo, trouvé en", essais, "essais !")
